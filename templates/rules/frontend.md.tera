@@ -1,0 +1,39 @@
+---
+id: FRONTEND-RULES
+priority: P1
+scope: frontend
+---
+
+# Frontend Rules
+
+## Stack
+
+- Framework: {{ frontend.framework }}{% if frontend.language %}
+- Language: {{ frontend.language }}{% endif %}{% if frontend.bundler %}
+- Bundler: {{ frontend.bundler }}{% endif %}{% if frontend.router %}
+- Router: {{ frontend.router }}{% endif %}{% if frontend.server_state %}
+- Server state: {{ frontend.server_state }}{% endif %}{% if frontend.client_state %}
+- Client state: {{ frontend.client_state }}{% endif %}{% if frontend.styling %}
+- Styling: {{ frontend.styling }}{% endif %}{% if frontend.test_runner %}
+- Test runner: {{ frontend.test_runner }}{% endif %}{% if frontend.lint %}
+- Lint: {{ frontend.lint }}{% endif %}
+
+{% if frontend.detected %}Detected libraries:
+
+{% for item in frontend.detected %}- {{ item }}
+{% endfor %}{% endif %}
+## Must
+
+{% if frontend.api_policy %}- API access policy: {{ frontend.api_policy }}.
+{% endif %}{% if frontend.server_state %}- Use {{ frontend.server_state }} for server state.
+{% endif %}{% if frontend.client_state %}- Use {{ frontend.client_state }} for client state.
+{% endif %}{% if frontend.state_policy %}- State management policy: {{ frontend.state_policy }}.
+{% endif %}- Use a shared API client and shared response types instead of ad hoc clients.
+- Keep route entrypoints thin and put domain logic in feature modules.
+{% if frontend.test_policy %}- Testing policy: {{ frontend.test_policy }}.
+{% endif %}
+## Must Not
+
+- Do not scatter feature logic into shared folders unless it is actually shared.
+- Do not duplicate response parsing models.
+- Do not bypass the shared API client for normal requests.

@@ -1,0 +1,33 @@
+---
+id: BACKEND-RULES
+priority: P1
+scope: backend
+---
+
+# Backend Rules
+
+## Stack
+
+- Framework: {{ backend.framework }}{% if backend.language %}
+- Language: {{ backend.language }}{% endif %}{% if backend.build_tool %}
+- Build tool: {{ backend.build_tool }}{% endif %}{% if backend.test_runner %}
+- Test runner: {{ backend.test_runner }}{% endif %}
+{% if backend.database %}- Data stores: {% for db in backend.database %}{{ db }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}
+{% if backend.detected %}Detected libraries:
+
+{% for item in backend.detected %}- {{ item }}
+{% endfor %}{% endif %}
+## Must
+
+{% if backend.layering %}- API layering: {{ backend.layering }}.
+{% endif %}{% if backend.transaction_policy %}- Transaction policy: {{ backend.transaction_policy }}.
+{% endif %}- Use existing components and exception handlers; do not reinvent them.
+- Inspect local source before guessing API, DB column, or env variable names.
+{% if backend.test_policy %}- Testing policy: {{ backend.test_policy }}.
+{% endif %}
+## Must Not
+
+- Do not move logic across layer boundaries without a specific reason.
+- Do not change public API or schema behavior without making the impact explicit.
+- Do not print or search for real secrets, passwords, or tokens.

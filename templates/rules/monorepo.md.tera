@@ -1,0 +1,30 @@
+---
+id: MONOREPO-RULES
+priority: P1
+scope: project
+---
+
+# Monorepo Rules
+
+## Rule
+
+This repository is a monorepo (confidence: {{ monorepo.confidence }}). Keep work
+inside the subsystem implied by the task.
+
+Detected signals:
+
+{% for reason in monorepo.reasons %}- {{ reason }}
+{% endfor %}
+## Must
+
+{% if areas %}Top-level areas:
+
+{% for area in areas %}- `{{ area }}`
+{% endfor %}{% endif %}{% if frontend.enabled %}- Put frontend work in the frontend subsystem.
+{% endif %}{% if backend.enabled %}- Put backend work in the backend subsystem.
+{% endif %}- Keep shared infrastructure and docs in their dedicated directories.
+
+## Must Not
+
+- Do not move code across subsystem boundaries without a specific reason.
+- Do not modify unrelated subsystem files for convenience.

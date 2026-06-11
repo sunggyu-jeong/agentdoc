@@ -1,0 +1,8 @@
+@AGENTS.md
+
+# Claude Code Notes
+
+- Follow the repository rules in `AGENTS.md` as the canonical source.
+- Load additional rules from `.claude/rules/*.md` when relevant to the task.
+- Prefer focused local checks before delegating full verification to CI.
+- Report in the repository's working language after completing work.

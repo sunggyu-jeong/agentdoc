@@ -1,0 +1,94 @@
+# {{ project.name }} Agent Instructions
+
+This file is the canonical, tool-agnostic instruction entrypoint for AI coding
+agents working in this repository. Read the relevant rules under
+`.claude/rules/**` before changing code.
+
+## Project Overview
+
+{{ project.name }} is a {% if monorepo.is_monorepo %}monorepo{% else %}single-package repository{% endif %}.
+Apply the smallest scoped change for the requested task and report results
+clearly.
+
+## Repository Structure
+
+{% if areas %}Top-level project areas:
+
+{% for area in areas %}- `{{ area }}`
+{% endfor %}{% else %}Inspect the repository layout before editing.
+{% endif %}
+## Tech Stack
+
+{% if frontend.enabled %}- Frontend: {{ frontend.framework }}{% if frontend.language %} + {{ frontend.language }}{% endif %}{% if frontend.bundler %} + {{ frontend.bundler }}{% endif %}
+{% endif %}{% if backend.enabled %}- Backend: {{ backend.framework }}{% if backend.language %} + {{ backend.language }}{% endif %}{% if backend.build_tool %} + {{ backend.build_tool }}{% endif %}
+{% endif %}{% if project.package_manager %}- Package manager: {{ project.package_manager }}
+{% endif %}{% if ci.provider %}- CI: {{ ci.provider }}
+{% endif %}
+## Monorepo Policy
+
+{% if monorepo.is_monorepo %}This repository is a monorepo (confidence: {{ monorepo.confidence }}).
+
+Detected signals:
+
+{% for reason in monorepo.reasons %}- {{ reason }}
+{% endfor %}
+- Keep work inside the subsystem implied by the task.
+- Do not move code across subsystem boundaries without a specific reason.
+- Do not modify unrelated subsystem files for convenience.
+{% else %}This repository is a single package. Keep changes scoped to the task.
+{% endif %}
+## Frontend Policy
+
+{% if frontend.enabled %}- Framework: {{ frontend.framework }}{% if frontend.router %}, Router: {{ frontend.router }}{% endif %}.
+{% if frontend.server_state %}- Server state: {{ frontend.server_state }}.
+{% endif %}{% if frontend.client_state %}- Client state: {{ frontend.client_state }}.
+{% endif %}{% if frontend.styling %}- Styling: {{ frontend.styling }}.
+{% endif %}{% if frontend.api_policy %}- API access: {{ frontend.api_policy }}.
+{% endif %}- See `.claude/rules/frontend.md` for details.
+{% else %}- No frontend detected. Skip frontend rules.
+{% endif %}
+## Backend Policy
+
+{% if backend.enabled %}- Framework: {{ backend.framework }}{% if backend.build_tool %}, Build tool: {{ backend.build_tool }}{% endif %}.
+{% if backend.database %}- Data stores: {% for db in backend.database %}{{ db }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{% endif %}{% if backend.layering %}- Layering: {{ backend.layering }}.
+{% endif %}{% if backend.transaction_policy %}- Transactions: {{ backend.transaction_policy }}.
+{% endif %}- See `.claude/rules/backend.md` for details.
+{% else %}- No backend detected. Skip backend rules.
+{% endif %}
+## Verification Policy
+
+- Run focused local checks for the changed code before pushing.
+- Do not push obviously broken code.
+- Report verification commands and their actual results.
+
+## CI Policy
+
+{% if ci.prefer_remote_full_suite %}- When CI is configured and a GitHub remote exists, delegate full-suite
+  verification to remote CI.
+{% endif %}- See `.claude/rules/ci.md` for the full verification workflow.
+
+## Security Policy
+
+- Never hardcode secrets, tokens, passwords, or private keys.
+- See `.claude/rules/security.md` for details.
+
+## Git Policy
+
+{% if ci.require_feature_branch %}- Work on feature branches. Never push directly to `main`.
+{% endif %}{% if ci.require_pr_for_remote_ci %}- Open or update a pull request before relying on remote CI.
+{% endif %}- Keep commits scoped and descriptive.
+
+## Do / Do Not
+
+Do:
+
+- Read the relevant rule files before editing.
+- Keep changes minimal and scoped.
+- Verify changes and report honestly.
+
+Do Not:
+
+- Do not expose secrets or run destructive commands without explicit request.
+- Do not push directly to `main`.
+- Do not perform opportunistic refactors outside the task scope.

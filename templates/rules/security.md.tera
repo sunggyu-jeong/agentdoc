@@ -1,0 +1,29 @@
+---
+id: SECURITY-RULES
+priority: P0
+scope: security
+---
+
+# Security Rules
+
+## Rule
+
+Security and user-owned state are never optional. Treat secrets and auth
+behavior as sensitive at all times.
+
+## Must
+
+{% if security.prevent_secret_commit %}- Never hardcode secrets, tokens, passwords, or private keys in source.
+- Never commit `.env` files or real environment values.
+{% endif %}{% if security.forbid_default_jwt_secret_in_deployed_profiles %}- Never use a default or placeholder JWT secret in deployed profiles. Require a
+  sufficiently long random secret in non-local environments.
+{% endif %}{% if security.forbid_secret_logging %}- Never log tokens, passwords, API keys, or other secrets.
+{% endif %}{% if security.require_test_on_auth_change %}- Add or update tests when changing auth or security behavior.
+{% endif %}- Make the impact explicit before changing auth, public API, or deployment
+  configuration.
+
+## Must Not
+
+- Do not print, search for, commit, or infer secrets or real environment values.
+- Do not weaken authentication or token handling unless explicitly requested.
+- Do not expose API keys or secrets in logs or output.

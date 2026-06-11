@@ -1,0 +1,35 @@
+---
+id: CI-VERIFICATION-RULES
+priority: P1
+scope: verification
+---
+
+# CI / Verification Rules
+
+## Rule
+
+{% if ci.prefer_remote_full_suite %}When {{ ci.provider }} CI is configured and a GitHub remote exists, delegate
+full-suite verification to remote CI. Remote CI is the token-efficient default;
+local full-suite runs are the fallback.{% else %}Run the relevant local
+verification suites before considering a change complete.{% endif %}
+
+## Must
+
+- Check `.github/workflows/` and `git remote -v` before choosing a verification
+  path.
+{% if frontend.enabled %}- Run focused frontend checks for changed code (lint and the specific test
+  files covering the change) before pushing.
+{% endif %}{% if backend.enabled %}- Run focused backend checks for changed code (compile and the specific tests
+  covering the change) before pushing.
+{% endif %}{% if ci.require_feature_branch %}- Commit on a feature branch. Never push directly to `main`.
+{% endif %}{% if ci.require_pr_for_remote_ci %}- Open or update a pull request so remote CI runs and its result is trustworthy.
+{% endif %}- Check CI results with `gh run list` and `gh run view <run-id> --log-failed`.
+- Fix CI failures and push again until the run is green.
+- Report the CI run conclusion and run URL, plus a failure summary when red.
+
+## Must Not
+
+{% if ci.prefer_remote_full_suite %}- Do not re-run full local suites for a commit that CI already verified.
+{% endif %}- Do not push code that fails the focused local checks.
+- Do not push to `main` for verification purposes.
+- Do not claim CI verification without checking the actual run conclusion.
